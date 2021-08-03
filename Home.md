@@ -1,1 +1,12 @@
-Welcome to the fluid-sim wiki!
+# Real-Time Fluid Simulation on the GPU
+This is a WebGL-based fluid simulator inspired by [Inspecto's video](https://www.youtube.com/watch?v=qsYE1wMEMPA). The algorithm is entirely based on Jos Stam's 2003 paper [*Real-Time Fluid Dynamics for Games*](https://www.autodesk.com/research/publications/real-time-fluid-dynamics). The implementation was guided by NVIDIA's [*GPU Gems* chapter](https://developer.download.nvidia.com/books/HTML/gpugems/gpugems_ch38.html) on GPU implementation of Stam's algorithm.
+
+## Purpose
+This repository is meant to be a guided project for students learning about computer graphics. It was developed for UIUC's SIGGraph student chapter. By implementing this project (guided chapters coming soon on the Wiki) students can expect to learn:
+- The fundamentals of the WebGL API
+- Basic GLSL syntax
+- When and how to apply parallel computation
+- User events in JavaScript for interactivity
+
+## Using this Wiki
+Check the sidebar for each step of the process. Each step's page will have details on the algorithm and implementation. However, the purpose of this guide is not to be a copy-and-paste repository. While each step's tagged commit will have the previous steps fully implemented, we recommend not checking ahead if you are stuck on a bug. The best way to learn is to figure it out yourself! We welcome suggestions to improve this guide -- please submit an issue with suggestions.
