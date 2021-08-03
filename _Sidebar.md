@@ -2,5 +2,5 @@
 - [[Home|Home]]
 
 # Step-by-Step Guide
-- [[Step 1: Understanding the Framework|Step-1]]
-- [[Step 2: Something|Step2]]
+- [[Chapter 1: Inspiration|Getting-Inspired]]
+- [[Chapter 2: Understanding WebGL|Understanding-WebGL]]
