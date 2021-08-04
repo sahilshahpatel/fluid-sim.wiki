@@ -1,6 +1,6 @@
 This page will go into light detail about the graphics pipeline as it relates to this project. This is the only chapter where we will give you the option to simply read and then skip ahead without implementing yourself. Why? Because everyone has their own level of interest in lower-level details of systems. 
 
-For complete beginners, it will be very useful to read this page, but you may choose whether or not to implement the ideas yourself. Whatever your interest or knowledge level, please read starting at [Section 4: Our Template](#section-4:-our-template) before moving on.
+For complete beginners, it will be very useful to read this page, but you may choose whether or not to implement the ideas yourself. Whatever your interest or knowledge level, please read starting at [Section 4: Our Template](#section-4-our-template) before moving on.
 
 ## Section 1: Why have a graphics card?
 If you've read our extra sources, you may have realized that the original paper which used this algorithm for fluid simulation had its code written in C++ and made no mention of GPUs. While not *necessary* for the algorithm, using GPUs will create much better performance. To understand why it's important to remember that GPUs are great at *parallelism*: applying the same operations to many pieces of data at the same time.
@@ -50,4 +50,6 @@ Let's take a closer look at the `FluidSimRenderer` class and its methods:
 - `clearTexture`: Helper function to clear a given texture to a given set of values.
 - `copyTexture`: Helper functions to copy one texture to another.
 
-Most of this code is given. The main functions to fill in are `update` and the shader wrappers (including `render`). In the next chapter we will render something to the canvas for the first time.
+The main functions to fill in over time are `update` and the shader wrappers (including `render`). You will also have to update the constructor and `init` as you add features.
+
+In the [[next chapter|Our-First-Render]] we will render something to the canvas for the first time.
