@@ -1,6 +1,6 @@
 Before we can get into the code, we have to get excited about the project! 
 
-Step one, then, is to play around with this [WebGL fluid simulation](https://paveldogreat.github.io/WebGL-Fluid-Simulation/). Our final product won't go quite that far, but it will set up the basic to allow you to reproduce that visualization with just a little extra work!
+Step one, then, is to play around with this [WebGL fluid simulation](https://paveldogreat.github.io/WebGL-Fluid-Simulation/). Our final product won't go quite that far, but it will set up the basic to allow you to reproduce that visualization with just a little extra work! You can also see our final version [here](https://sahilshahpatel.github.io/fluid-sim/).
 
 Step two is to watch [Inspecto's YouTube video](https://www.youtube.com/watch?v=qsYE1wMEMPA) on fluid simulations. This video will give you the groundwork to understand the algorithm we will be using. If you haven't taken vector calculus, for example, it will be a good enough description of divergence and curl for our purposes.
 
