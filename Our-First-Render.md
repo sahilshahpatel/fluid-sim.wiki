@@ -10,9 +10,9 @@ precision highp float;
 precision mediump float;
 #endif
 ```
-Make sure that the very first character of the file is that first #. This starter code should be at the top of every GLSL file you create from here on out. It basically tells the WebGL what version of GLSL you are using and sets the float precision as high as the GPU supports.
+Make sure that the very first character of the file is that first #. **This starter code should be at the top of every GLSL file you create from here on out.** It basically tells the WebGL what version of GLSL you are using and sets the float precision as high as the GPU supports.
 
-Ok, time for a crash course on GLSL. GLSL is a very C-like language. The first thing to add to your program is a `main` function. For now, add
+Ok, time for a crash course on GLSL. GLSL is a very C-like language. The first thing to add to your program is a `main` function:
 ```
 void main(void){
     // Pass
@@ -24,21 +24,21 @@ All the shaders you write will be **fragment shaders**. You can think of fragmen
 - `vec2` is a type specifier for 2D vectors. In GLSL all operators and functions are vectorized (e.g. `vec2(1.0, 1.0) * 2.0 == vec2(2.0, 2.0)`). To access a specific component you can use the dot operator with formats `xyzw` or `rgba`. So `vec2(1.0, 2.0).x == vec2(1.0, 2.0).r == 1.0`. You can also use the **swizzle** operator to access a "sub-vector" (e.g. `vec3(1.0, 2.0, 3.0).xz == vec2(1.0, 3.0)`).
 - `fragUV` is the name of the variable.
 
-One last thing this line hasn't shown us is that GLSL is strongly typed. This means that ints and floats are not automatically converted. The line `vec2 v = vec2(1.0, 1.0) * 2;`, for example, would cause a syntax error because 2 is an integer and cannot be multiplied by a vector of floats. The one "exception" to this rule is in the vector constructors: there are overloads so that you can input integers instead of floats and have them converted. For consistency, however, we recommend always using floats (either `1.0` or `1.` will suffice to turn 1 from an integer to a float).
+One important piece of syntax this line hasn't shown us is that GLSL is strongly typed. This means that ints and floats are not automatically converted. The line `vec2 v = vec2(1.0, 1.0) * 2;`, for example, would cause a syntax error because 2 is an integer and cannot be multiplied by a vector of floats. The one "exception" to this rule is in the vector constructors: there are overloads so that you can input integers instead of floats and have them converted. For consistency, however, we recommend always using floats (either `1.0` or `1.` will suffice to turn 1 from an integer to a float).
 
 Ok, so we want to get the output of that vertex shader into our new fragment shader. To do so, insert the line `in vec2 fragUV;` into your fragment shader.
 
 <details>
 <summary>(Optional) More info on fragment shader inputs</summary>
 
-Inputs to fragment shaders are automatically interpolated. If we look at the `basicVS.glsl` file, we can see that `fragUV` is calculated based on the vertex position. While there would be four distinct vertex positions in our screen-wide rectangle, we want each pixel to receive its own position value. Luckily, the automatic interpolation takes care of us here!
-
-As a side note, WebGL's **clip-space** is the cube of space with coordinates from -1 to 1 in x, y, and z. In 2D textures we tend to use coordinates in the 0 to 1 range which is why the provided vertex shader modifies the vertex position before passing it on. 
+> Inputs to fragment shaders are automatically interpolated. If we look at the `basicVS.glsl` file, we can see that `fragUV` is calculated based on the vertex position. While there would be four distinct vertex positions in our screen-wide rectangle, we want each pixel to receive its own position value. Luckily, the automatic interpolation takes care of us here!
+>
+> As a side note, WebGL's **clip-space** is the cube of space with coordinates from -1 to 1 in x, y, and z. In 2D textures we tend to use coordinates in the 0 to 1 range which is why the provided vertex shader modifies the vertex position before passing it on. 
 </details>
 
 We now have an input to our fragment shader! The next important piece is to define the output. Fragment shaders are meant to output a color to the screen per pixel, so our output should be a `vec4`. You may name it whatever you like, but we will use `fragColor`. So our line will be `out vec4 fragColor;`.
 
-Last but not least we need to fill in our `main` function! For now, set the output to some arbitary color, say red: `vec4(1., 0., 0., 1.)`. Recall that the fourth component is **alpha**, or opacity. When outputting to screen we'll want this to be 1, which means "completely opaque".
+Last but not least we need to fill in our `main` function! For now, set the output to some arbitary color, say red: `vec4(1., 0., 0., 1.)`. Recall that the fourth component is **alpha**, or opacity. When outputting to screen we'll want this to be 1, which means "completely opaque". Also note that in WebGL our maximum value for a color is 1 rather than something like 255, for example.
 
 ## Section 2: Loading a shader
 Great! So we've created our shader, but how do we get it from that file into our `FileSimRenderer` class? We will load all shaders in the `init` method. You can see already how the `basicVS.glsl` file was brought in. Let's do the same for `render.glsl`:
@@ -70,9 +70,9 @@ Ok. This is actually the most complicated section of this chapter. Luckily, we'l
     <details>
     <summary>(Optional) Understand the code</summary>
 
-    WebGL uses VertexArrayObjects to define geometry. If you look at the constructor you will find the initialization of this object. The first line tells the GPU to use the quad's VAO. The second line enables the vertex position to be passed to the vertex shader. The third line says to use the quad's data (the rectangle). The fourth line tells the GPU where to find vertex position data.
-
-    For very detailed information about each call you can look up the WebGL API documentation.
+    > WebGL uses VertexArrayObjects to define geometry. If you look at the constructor you will find the initialization of this object. The first line tells the GPU to use the quad's VAO. The second line enables the vertex position to be passed to the vertex shader. The third line says to use the quad's data (the rectangle). The fourth line tells the GPU where to find vertex position data.
+    >
+    > For very detailed information about each call you can look up the WebGL API documentation.
 
     </details>
 
