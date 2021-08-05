@@ -92,4 +92,4 @@ Ok. This is actually the most complicated section of this chapter. Luckily, we'l
 
 Awesome! Feel free to stay here for a bit and play around with different ways of creating color. Can you make a blue circle that fades to black as it reaches the edges? You can do all of this just by using the `fragUV` coordinates and some math!
 
-In the next chapter we will be adding interactivity to our page, reading user mouse clicks and movement to draw on our canvas.
+In the [[next chapter|Interactivity]] we will be adding interactivity to our page, reading user mouse clicks and movement to draw on our canvas.
