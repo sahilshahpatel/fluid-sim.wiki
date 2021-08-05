@@ -61,7 +61,7 @@ Ok. This is actually the most complicated section of this chapter. Luckily, we'l
 1. We need to tell the GPU which shader program we are using. Right now we only have one, but we will eventually have many. In WebGL, the way to do this is by calling `gl.useProgram(<shaderProgram>)`.
 
 2. Now we need to tell the GPU what geometry to execute our shader on. Recall that for fluid simulations we only have two cases: either the full screen or just the boundary. We have provided you with the data necessary for each geometry -- you just have to use it!
-    ```
+    ```javascript
     gl.bindVertexArray(this.quad.vao);
     gl.enableVertexAttribArray(this.renderProgram.vertexPositionAttribute);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.quad.buffer);
@@ -77,7 +77,7 @@ Ok. This is actually the most complicated section of this chapter. Luckily, we'l
     </details>
 
 3. The GPU has our program locked and loaded, so all we need to do is pull the trigger. First we have to tell it to render to screen instead of a texture. This is actually redundant at the moment, but it will be important later on. Next we have to tell it the size of the expected output. Finally we tell it to draw the geometry we set it up with. This is done like so:
-    ```
+    ```javascript
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, ...this.settings.renderResolution);
     gl.drawArrays(this.quad.glDrawEnum, 0, this.quad.nItems);

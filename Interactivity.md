@@ -18,7 +18,7 @@ If you want to skip implementing mouse tracking yourself, you can copy and paste
 <details>
 <summary>(Spoiler!) Our mouse tracking code</summary>
 
-```
+```javascript
 this.mouse = {
     pos: [0, 0],
     vel: [0, 0],
@@ -65,7 +65,7 @@ For the adventurous, there are plenty of guides (read: StackOverflow pages) whic
 - We need the current velocity, same units as position (in `this.mouse.vel`)
 
 If you would like to implement this yourself, take a look at the "mousedown", "mouseup", and "mousemove" JavaScript events. You can attach event listeners like so:
-```
+```javascript
 htmlElement.addEventListener("mousedown", e => {
     // Do stuff here
     // The scope of `this` remains the same in here,
@@ -85,7 +85,7 @@ Create a new shader at `glsl/forces.glsl` (interactivity is also the same as ext
 We'll again want to add `in vec2 fragUV`. This will be present in all our fragment shaders, so we'll stop mentioning it from here on out. We also need an output, which you can name as you please. We will use `out vec4 cellValue`.
 
 This is our first shader that will require inputs that *aren't* from the vertex shader, but instead from our JavaScript! GLSL has the perfect solution: **uniforms**. Uniforms are inputs to a shader which are the same for all fragments. To specify these input we use the `uniform` keyword just as we have the `in` and `out` keywords. In addition to the inputs mentioned earlier, we'll also include `dt`, the time delta for this frame, and `res` the data resolution.
-```
+```glsl
 uniform vec2 mousePos;
 uniform vec2 mouseVel;
 uniform float radius;
@@ -94,14 +94,14 @@ uniform vec2 res;
 ```
 
 We can now use these values in our shader. Our shader is going to be pretty simple. We want to output a rough circle of color around the mouse position. Our mouse position is in a different coordinate system compared to our fragment positions. For now, use the following code to convert between them -- we will explain our coordinate naming conventions and meanings [later in this chapter](#section-4-adding-textures).
-```
+```glsl
 // fragXY is in the same coordinate system as mousePos
 vec2 fragXY = fragUV * res - 0.5;
 vec2 dist = fragXY - mousePos;
 ```
 
 We can then use the GLSL `exp` function to create an exponential decay around the mouse position
-```
+```glsl
 float decay = exp(-1. * length(dist / radius));
 vec2 impulse = mouseVel * decay * dt;
 cellValue = vec4(impulse, 0., 1.);
@@ -120,7 +120,7 @@ You can store these locations however you like. We use a local helper function a
 <details>
 <summary>(Spoiler!) Helper function code</summary>
 
-```
+```javascript
 let createUniforms = (program, names) => {
     let uniforms = {};
     names.forEach( name => {
@@ -140,7 +140,7 @@ this.forcesUniforms = createUniforms(['mousePos', 'mouseVel', 'radius', 'dt', 'r
 Now is the time to fill in the `applyForces` function. To best wrap this shader, add a parameter to the function for each uniform it requires. (You may want to exclude `res` from this since it should always be set to `this.dataResolution`, but that is up to you).
 
 All of our wrapper function will begin and end like the render wrapper did with slight modifications:
-```
+```javascript
 gl.useProgram(this.forcesProgram);
 gl.bindVertexArray(this.quad.vao);
 gl.enableVertexAttribArray(this.forcesProgram.vertexPositionAttribute);
@@ -155,7 +155,7 @@ gl.drawArrays(this.quad.glDrawEnum, 0, this.quad.nItems);
 ```
 
 To set our uniforms we will us the `gl.uniform*` functions (see a full list [here](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/uniform)). For example, to set the `res` uniform we would use
-```
+```javascript
 gl.uniform2fv(this.forcesUniforms.res, this.settings.dataResolution);
 ```
 
@@ -178,7 +178,7 @@ We will need two textures (for now): a velocity texture and an output texture:
 - The output texture is sort of temporary. WebGL does not allow a texture to be both the input and render target of a shader, but we want our textures to do just that in order to evolve over time. Our workaround is to create this output texture, render to it, and then swap the pointers. You'll see how this works by the end of this section.
 
 In our constructor there is a section for creating textures and VAOs. That is what we will fill in now. We're going to need to repeat this same procedure many times, so let's create a local function for it:
-```
+```javascript
 let createTexture = () => {
     let texture = gl.createTexture();
 
@@ -203,7 +203,7 @@ Trick question time: what happens if I sample a texture at XY coordinates (-1, -
 Inputs like these aren't illegal in GLSL, which is actually very useful! Instead, we must tell the GPU how we want it to deal with these edge cases. For example, we could wrap it so that (-1, -1) is equivalent to the top-right pixel or we could clamp it to (0, 0). (0.25, 0.25) could be rounded to the nearest pixel or it could return a blend of the surrounding pixels (via bilinear interpolation).
 
 Ok, we're now ready to fill in that initialization. We will want to enable bilinear interpolation (it will be useful later) and disable coordinate wrapping (since we have solid boundaries). We can do so with the following commands:
-```
+```javascript
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -216,18 +216,18 @@ We need to do one last piece of initialization by specifying the data format of 
 To set the format we will use `gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, ...this.settings.dataResolution, 0, gl.RGBA, gl.FLOAT, null)`.
 
 Now that we have this local `createTexture` function, let's use it to create our textures:
-```
+```javascript
 this.velocityTexture = createTexture();
 this.outputTexture   = createTexture();
 ```
 
 To be able to send textures as input to our shader we'll need to create a new uniform. In GLSL the variable is actually a texture *sampler*, so we use the type `sampler2D`. In our `forces.glsl` shader, let's add a new uniform:
-```
+```glsl
 uniform sampler2D data;
 ```
 
 In our `main` function the only modification we'll make is to add to the color rather than overwritting it:
-```
+```glsl
 vec4 oldValue = texture(data, fragUV);
 cellValue = oldValue + vec4(impulse, 0., 0.);
 ```
@@ -235,7 +235,7 @@ cellValue = oldValue + vec4(impulse, 0., 0.);
 Now we need to hook this uniform into our JavaScript. Add a location for it into your uniforms object, and add an argument to `applyForces` for it. 
 
 Sending a texture as a uniform is slightly different than other uniforms, so pay attention. Each GLSL sampler is assigned a texture unit (WebGL guarantees that there are at least 8 texture units). Each texture unit is assigned a texture. So all in all we have
-```
+```javascript
 // Set the data sampler to texture unit 0
 gl.uniform1i(this.forcesUniforms.data, 0);
 
@@ -245,7 +245,7 @@ gl.bindTexture(gl.TEXTURE_2D, data);
 ```
 
 We also need to change `applyForces` to render to our `outputTexture` instead of to the canvas. We'll do this by replacing the `gl.bindFramebuffer` call with
-```
+```javascript
 gl.bindFramebuffer(gl.FRAMEBUFFER, this.framebuffer);
 gl.viewport(0, 0, ...this.settings.dataResolution);
 gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.outputTexture, 0);
@@ -257,10 +257,10 @@ Note the three changes here:
 - We've added a line setting `this.outputTexture` as the render target for the bound frame buffer. This enables render-to-texture.
 
 Now we must call `applyForces` from within `update`. Remember that the output of this render is sent to `this.outputTexture`. To get it back into `this.velocityTexture`, create a temporary variable at the top of `update` (we'll use it often). Then add a line after the call to `applyForces` to swap the pointers. In the end it should look like
-```
+```javascript
 let tmp;
 
-applyForces(<arguments>);
+applyForces(...);
 tmp = this.velocityTexture; this.velocityTexture = this.outputTexture; this.outputTexture = tmp;
 ```
 
