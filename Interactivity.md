@@ -271,3 +271,14 @@ The last step is to send our data to the render shader and use it to set our out
 Finally! We have our paintable canvas! To get the reset button working, simply call `this.clearTexture(this.velocityTexture)` from within the `reset` function. Now you can draw to your heart's content, reset, and keep drawing!
 
 ![Drawing velocity with mouse GIF](images/mouse-painting-velocity.gif)
+
+
+## Section 5: Adding dye
+So far our only data texture is for velocity. Now is a good time to add another texture for dye. The way our fluid simulation works is to simulate the flow of the fluid, and so it implicitly assumes there is fluid everywhere to convey that flow along. To visualize the flow we imagine dropping dye into that flow and watching it move through it.
+
+Use what you've learned to create a dye texture. Rather than creating a second texture input to `applyForces`, simply call the function twice, once for the velocity texture and again on the dye texture. (For the dye texture you can set `mouseVel`'s Y component to 0 since dye is a scalar value.)
+
+Finally, add the dye texture as a uniform in `render.glsl`. We use the dye's x-channel as the red output and the velocity's xy-channels as the green/blue output.
+
+
+In the [[next chapter|Advection]] we will add **advection**, the process by which the fluid moves according to its velocity.
