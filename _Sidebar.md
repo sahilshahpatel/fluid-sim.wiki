@@ -1,8 +1,8 @@
 ## Start Here
-- [[Home|Home]]
+- [[Home]]
 
 ## Step-by-Step Guide
-- [[Chapter 1: Inspiration|Getting-Inspired]]
+- [[Chapter 1: Getting Inspired|Getting-Inspired]]
 - [[Chapter 2: Understanding WebGL|Understanding-WebGL]]
 - [[Chapter 3: Our First Render|Our-First-Render]]
 - [[Chapter 4: Interactivity|Interactivity]]
