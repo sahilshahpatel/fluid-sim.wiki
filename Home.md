@@ -14,4 +14,6 @@ This repository is meant to be a guided project for students learning about comp
 - User events in JavaScript for interactivity
 
 ## Using this Wiki
-Check the sidebar for each step of the process. Each step's page will have details on the algorithm and implementation. However, the purpose of this guide is not to be a copy-and-paste repository. While each step's tagged commit will have the previous steps fully implemented, we recommend not checking ahead if you are stuck on a bug. The best way to learn is to figure it out yourself! We welcome suggestions to improve this guide -- please submit an issue with suggestions.
+Check the sidebar for each step of the process. Each step's page will have details on the algorithm and implementation. However, the purpose of this guide is not to be a copy-and-paste repository. While each chapters's [tagged commit](https://github.com/sahilshahpatel/fluid-sim/tags) will have its content fully implemented, we recommend not checking ahead even if you are stuck on a bug. The best way to learn is to figure it out yourself, so give yourself some time to think before checking the solutions. 
+
+We welcome suggestions to improve this guide -- please submit an issue with any suggestions!
