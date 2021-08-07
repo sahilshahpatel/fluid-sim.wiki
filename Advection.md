@@ -11,16 +11,18 @@ Let's start this section by looking at the most obvious way to think about advec
 
 Well, let's think about what happens in two different cases:
 1. Quantized velocity
-![Quantity from one cell goes directly to another]()
+![Quantity from one cell goes directly to another](images/quantized-velocity-advection.png)
 
 2. Non-quantized velocity
-![It isn't clear to move the quantity from the source cell when it doesn't fall exactly in a single destination]()
+![It isn't clear to move the quantity from the source cell when it doesn't fall exactly in a single destination](images/unquantized-velocity-advection.png)
 
 You can see how when the velocity points exactly into another cell (referred to as "quantized velocity" above), it's easy to transfer that value. But when the velocity vector isn't quantized, there isn't an easy way to distribute the source value.
 
 This is especially true for GPUs, where each fragment/cell must depend on certain values. You can't distribute current values to multiple other cells in a fragment shader! In other words, the above method would be a 1-to-many program, but fragment shaders can only be many-to-1 at most.
 
 Our solution is to work backwards. In the fragment shader mindset, we need to figure out a cell's next value from it's current value. If we assume a relatively smooth velocity field, we can reverse our own velocity to find the location where our next value should come from (approximately). If that location is in between cells that's ok -- we can use bilinear interpolation to get an average of sorts.
+
+![Backwards advection](images/backwards-advection.png)
 
 Recall that GLSL does bilinear interpolation for you (because of how we set up our textures). So if you calculate the right source location, convert it to UV coordinates, and then sample from there, you will get the interpolated value automatically!
 
