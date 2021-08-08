@@ -8,10 +8,11 @@
 - [[Chapter 4: Interactivity|Interactivity]]
 - [[Chapter 5: Advection|Advection]]
 - [[Chapter 6: Diffusion|Diffusion]]
-- [[Chapter 7: Projection]]
-- [[Chapter 8: Vorticity Confinement]]
+- [[Chapter 7: Boundary Conditions|Boundary-Conditions]]
+- [[Chapter 8: Projection|Projection]]
+- [[Chapter 9: Vorticity Confinement|Vorticity-Confinement]]
 
 ## Appendix
-- [[Appendix A: Beautifying Your Render]]
-- [[Appendix B: Debugging Shaders]]
+- [[Appendix A: Beautifying Your Render|Beautifying-Your-Render]]
+- [[Appendix B: Debugging Shaders|Debugging-Shaders]]
 - [[Appendix C: External Resources|External-Resources]]

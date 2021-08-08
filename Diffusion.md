@@ -77,4 +77,6 @@ Since Jacobi iteration is used in both diffusion and projection, we recommend ma
 3. In order to keep your JavaScript wrapper function adaptable it is best to keep your iterateration loop in `update` rather than doing it from within the function. This is because we can't swap `this.outputTexture` and our `x` texture from inside `jacobi`. Another option here is to create a texture `this.jacobiTexture` which is only used from within the `jacobi` function.
 
 
-The [[next chapter|Projection]] will deal with **projection**, the key to getting swirly-er fluid. Now is also a great time to check out [[Appendix A: Beautifying Your Render]] which shows you how to make your render shader produce a more visually appealing output.
+Now that our velocities are able to move and spread over time, we need to start enforcing our **boundary conditions**. That will be the focus of our [[next chapter|Boundary-Conditions]]. 
+
+Now is also a great time to check out [[Appendix A: Beautifying Your Render|Beautifying-Your-Render]] which shows you how to make your render shader produce a more visually appealing output.
