@@ -11,6 +11,7 @@
 - [[Chapter 7: Projection]]
 - [[Chapter 8: Vorticity Confinement]]
 
-## Resources
-- [[Debugging Shaders]]
-- [[External Resources]]
+## Appendix
+- [[Appendix A: Beautifying Your Render]]
+- [[Appendix B: Debugging Shaders]]
+- [[Appendix C: External Resources|External-Resources]]
