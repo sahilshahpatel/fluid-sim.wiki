@@ -15,6 +15,9 @@ No matter your color representation scheme, it is often useful view the initial 
 
 Within our template you could write your own debug shader and wrapper function or you can modify your render shader temporarily.
 
+### Runtime Errors
+One other important point to note is that shader programs don't have a great way to deal with runtime errors. Dividing by 0 in a shader, for example, has undefined behavior. In our experience, it is common for division by 0 to set all fragments to 0 and to automatically disable the program so it can't be run again. Since this often happens in our calculation shaders but not in our render shader, runtime errors in this project are often represented by a blank render screen (that's black with the basic render shader or your background color of choice from [[Appendix A|Beautifying-Your-Shader]]).
+
 
 ## Section 2: Vector field debugging
 The above methods are good for debugging separate, unrelated float values. To debug a vector field (like our velocity texture, for example) different methods may be better.
