@@ -7,7 +7,7 @@ This guide assumes basic knowledge of HTML and JavaScript as well as a familiari
 In order to actually run the simulation, you'll need a browser that supports WebGL (most do nowadays) as well as a way to run a local server. If you have python, that will work!
 
 ## Purpose
-This repository is meant to be a guided project for students learning about computer graphics. It was developed for UIUC's SIGGraph student chapter. By implementing this project (guided chapters coming soon on the Wiki) students can expect to learn:
+This repository is meant to be a guided project for students learning about computer graphics. It was developed for UIUC's SIGGraph student chapter. By implementing this project can expect to learn:
 - The fundamentals of the WebGL API
 - Basic GLSL syntax
 - When and how to apply parallel computation
