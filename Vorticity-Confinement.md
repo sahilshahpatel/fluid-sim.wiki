@@ -26,9 +26,10 @@ This works the same way if you have multiple vortex sources. The gradient operat
 ## Section 2: The Math
 So we have some understanding of what we need to do. Now let's formalize it.
 
-Our algorithm has three steps:
+Our algorithm has four steps:
 1. Calculate the vorticity ![\omega = \nabla \times v](https://latex.codecogs.com/svg.latex?\omega%20=%20\nabla%20\times%20v)
-2. Calculate the vorticity gradient ![\psi = \nabla \vert \omega \vert](https://latex.codecogs.com/svg.latex?\psi%20=%20\nabla%20\vert%20\omega%20\vert)
+2. Calculate the vorticity gradient ![\eta = \nabla \vert \omega \vert](https://latex.codecogs.com/svg.latex?\eta%20=%20\nabla%20\vert%20\omega%20\vert)
+3. Normalize the vorticity gradient ![\psi = \eta / \vert \eta \vert](https://latex.codecogs.com/svg.latex?\psi%20=%20\eta%20/%20\vert%20\eta%20\vert). We do this so that the vorticity gradient gives us the correct direction without influencing the magnitude of our force.
 3. Calculate the confinement force ![f = \epsilon (\psi \times \omega)](https://latex.codecogs.com/svg.latex?f%20=%20\epsilon%20%28\psi%20\times%20\omega%29)
 
 
