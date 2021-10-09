@@ -11,6 +11,7 @@
 - [[Chapter 7: Boundary Conditions|Boundary-Conditions]]
 - [[Chapter 8: Projection|Projection]]
 - [[Chapter 9: Vorticity Confinement|Vorticity-Confinement]]
+- [[Chapter 10: Extensions|Extensions]]
 
 ## Appendix
 - [[Appendix A: Beautifying Your Render|Beautifying-Your-Render]]

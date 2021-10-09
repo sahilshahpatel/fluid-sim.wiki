@@ -36,3 +36,6 @@ Our algorithm has four steps:
 ## Section 3: Implementation
 You can add this restorative force alongside our other user-generated force in `addForces.glsl` or in a separate shader. For performance reasons, fewer shaders is ideal, but for organizational reasons you may wish to keep them separate.
 
+
+## What's Next?
+You've reached the end of the tutorial! The [[next chapter|Extensions]] gives you a few suggestions for how you might extend your implementation. If that interests you, check it out!
