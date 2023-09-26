@@ -56,7 +56,6 @@ Let's examine what's happening here to make sure we understand it. At first, thi
 
 So what advection can we observe at the moment? Check out the dye section (red bubble). You can see it start as a long-ish blob where I clicked. Where it intersects with the velocity the color white appears instead of red, but that still signifies dye. You can see the white section moving according to the direction of the velocity. That is advection at work.
 
-"Reading" our data from this RGB plot of sorts takes some getting used to, but is an amazing skill to have. As our [[debugging page
-|Debugging-Shaders]] explains, you can't use typical tools like breakpoints or print statements to debug a shader. Often you'll need to write a few lines to output some temporary data to screen and return from the shader prematurely. By looking at the resulting image, a skilled programmer can then tell what might be going wrong.
+"Reading" our data from this RGB plot of sorts takes some getting used to, but is an amazing skill to have. As our [[debugging page|Debugging-Shaders]] explains, you can't use typical tools like breakpoints or print statements to debug a shader. Often you'll need to write a few lines to output some temporary data to screen and return from the shader prematurely. By looking at the resulting image, a skilled programmer can then tell what might be going wrong.
 
 That's it for this chapter! In the [[next chapter|Diffusion]] we will add **diffusion** to our simulation.
