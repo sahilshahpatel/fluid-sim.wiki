@@ -2,7 +2,7 @@ Before we start implementing the rules of motion for our fluid we need a way to 
 
 ![Drawing velocity with mouse GIF](images/mouse-painting-velocity.gif)
 
-## Section 1: Mouse Tracking
+## Section 1: Mouse tracking
 To create the effect seen above we'll need to know a few things each frame:
 1. Where to draw the circle
 2. What color to draw the circle

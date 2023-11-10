@@ -1,6 +1,6 @@
 By the end of this chapter you will have rendered your first frame to screen! This chapter is focused on the basics of creating, loading, and running a shader in WebGL.
 
-## Section 1: Creating a Shader
+## Section 1: Creating a shader
 Let's start by writing our shader code. Create a new file at `glsl/render.glsl` with the following code:
 ```
 #version 300 es

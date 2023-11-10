@@ -23,7 +23,7 @@ A program meant for a GPU is called a **shader**. Shaders can take textures as i
 
 That last statement was a slight lie. A shader runs for all *covered* pixels in a texture. Remember that WebGL was built for displaying 2D and 3D objects. If I wanted to draw a triangle, for example, the shader would only run for the pixels covered by my triangle. For this fluid simulator we have two cases. Most of the time we will run our shaders on all pixels (by drawing a rectangle which covers the whole screen). And in order to enforce the boundary conditions of our simulation we will sometimes only run our shaders on the edges of the screen (by drawing a few 2D lines).
 
-## Section 4: Our Template
+## Section 4: Our template
 Ok, let's take a first look at the code you've been given. Of course if you don't like how we organize anything, feel free to make it your own.
 
 `index.html` contains the only HTML page we require. We will edit this page as we go only to add UI elements to control parameters of the simulation. This file is the one most free for personalization, so make it your own!

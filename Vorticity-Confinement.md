@@ -5,7 +5,7 @@ Our previous techniques for advection, diffusion, and projection are great becau
 > This chapter's contents are not a part of Jos Stam's original algorithm. Please use the [NVIDIA *GPU Gems* chapter](https://developer.download.nvidia.com/books/HTML/gpugems/gpugems_ch38.html) or the [Fedkiw et. al. followup paper](https://dl.acm.org/doi/10.1145/383259.383260) as external resources.
 
 
-## Section 1: The Intuition
+## Section 1: The intuition
 The first thing to recognize is that vorticity is simply a term to describe the curl of the velocity vector field. Since we are exclusively talking about the velocity field here, we'll use the terms pretty interchangeably.
 
 Ideally the fluid within a single cell would curl or spin based on that cell's vorticity. In practice, of course, the full cell must have the same velocity, so we cannot have the top go one way and the bottom another to generate that spin.
@@ -23,7 +23,7 @@ By the right-hand rule we know that the curl vectors are all pointing out of the
 This works the same way if you have multiple vortex sources. The gradient operation will select the dominant vortex affecting that cell, and the cross product will tell us how to move in order to follow that vortex flow.
 
 
-## Section 2: The Math
+## Section 2: The math
 So we have some understanding of what we need to do. Now let's formalize it.
 
 Our algorithm has four steps:
@@ -37,5 +37,5 @@ Our algorithm has four steps:
 You can add this restorative force alongside our other user-generated force in `addForces.glsl` or in a separate shader. For performance reasons, fewer shaders is ideal, but for organizational reasons you may wish to keep them separate.
 
 
-## What's Next?
+## What's next?
 You've reached the end of the tutorial! The [[next chapter|Extensions]] gives you a few suggestions for how you might extend your implementation. If that interests you, check it out!
