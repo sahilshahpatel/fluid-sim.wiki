@@ -1,5 +1,5 @@
 # Real-Time Fluid Simulation on the GPU
-This is a WebGL-based fluid simulator inspired by [Inspecto's video](https://www.youtube.com/watch?v=qsYE1wMEMPA). The algorithm is entirely based on Jos Stam's 2003 paper [*Real-Time Fluid Dynamics for Games*](https://www.autodesk.com/research/publications/real-time-fluid-dynamics). The implementation was guided by NVIDIA's [*GPU Gems* chapter](https://developer.download.nvidia.com/books/HTML/gpugems/gpugems_ch38.html) on GPU implementation of Stam's algorithm.
+This is a WebGL-based fluid simulator inspired by [Inspecto's video](https://www.youtube.com/watch?v=qsYE1wMEMPA). The algorithm is entirely based on Jos Stam's 2003 paper [*Real-Time Fluid Dynamics for Games*](https://www.dgp.toronto.edu/public_user/stam/reality/Research/pdf/GDC03.pdf). The implementation was guided by NVIDIA's [*GPU Gems* chapter](https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu) on GPU implementation of Stam's algorithm.
 
 ## Prerequisites
 This guide assumes basic knowledge of HTML and JavaScript as well as a familiarity with C-like syntax (because it will appear in our GLSL shader code). Graphics-specific knowledge is *not* required -- we will explain concepts as they come up.
