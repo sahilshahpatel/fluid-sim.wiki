@@ -11,7 +11,9 @@ With that in mind, we might come up with the following equation (where superscri
 
 ![x^n_{i,j} = x^c_{i,j} + k*(x^c_{i-1,j} + x^c_{i+1,j} + x^c_{i,j-1} + x^c_{i,j+1} - 4x^c_{i,j})](https://latex.codecogs.com/svg.image?x^n_{i,j}=x^c_{i,j}&plus;k*(x^c_{i-1,j}&plus;x^c_{i&plus;1,j}&plus;x^c_{i,j-1}&plus;x^c_{i,j&plus;1}-4x^c_{i,j}))
 
-Here our next cell value is the current value plus what it recieves from its neighbors, minus what it gives to its neighbors, where the amount transferred between cells is controlled by the variable *k*. *k* is itself equal to the diffusion rate (or viscosity) times the time step.
+Here our next cell value is the current value plus what it receives from its neighbors, minus what it gives to its neighbors, where the amount transferred between cells is controlled by the variable *k*. *k* is itself equal to the diffusion rate times the time step.
+
+Above we used the example of the fluid spreading to its neighbors, but the velocity of a cell should also spread to its neighbors! How much velocity diffuses in a liquid is a very important property, one which you have probably heard called **viscosity**.
 
 Unfortunately, while this method makes intuitive sense, it has a problem! When the value of *k* gets too high, the output of these equations won't behave well. In other words, these equations are *unstable*.
 
